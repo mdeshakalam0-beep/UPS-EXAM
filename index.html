@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utkarsh Public School - Exam Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-indigo': '#0b1226',
+              'brand-gold': '#D4AF37',
+              'brand-gray': '#F7F7FB',
+            },
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+              body: ['Roboto', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      @media print {
+        @page {
+          size: A4;
+          margin: 0;
+        }
+
+        html, body {
+          width: 210mm;
+          height: 297mm;
+          margin: 0;
+          padding: 0;
+        }
+
+        /* Hide everything on the page by default */
+        body * {
+          visibility: hidden;
+        }
+
+        /* Make the printable area and all its children visible */
+        #marksheet, #marksheet * {
+          visibility: visible;
+        }
+        
+        /* Position the printable area to fill the entire page */
+        #marksheet {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 210mm;
+          height: 297mm;
+          margin: 0;
+          padding: 20mm; /* Standard margin inside the A4 page */
+          box-sizing: border-box;
+          border: none !important;
+          box-shadow: none !important;
+          font-size: 10pt; /* Optimize font for print */
+        }
+
+        /* Hide any elements specifically marked as no-print */
+        .no-print {
+          display: none !important;
+        }
+        
+        /* Ensure text is black for printing, overriding theme colors */
+        .print-text-black {
+          color: #000 !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.22.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-gray font-body">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
